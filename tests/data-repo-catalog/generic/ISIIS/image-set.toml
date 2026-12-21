@@ -1,0 +1,55 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "ISIIS"
+image-set-handle = "TBD"
+image-set-uuid = "a1b2c3d4e5f6471890a1b2c3d4e5f678"
+image-set-sensor = "ISIIS"
+image-set-sensor-family = "ISIIS"
+image-set-spectral-resolution = "grayscale"
+image-set-copyright = "TBD"
+image-set-region = "Example Coast"
+
+[[meta.image-set-channel]]
+kind = "brightfield"
+name = "grayscale"
+
+# image-pixel-size-um: average side-length of one pixel in micro-meters (data_layout.rst)
+[image-defaults]
+image-pixel-size-um = 60
+image-depth-meters = 0
+
+[generic]
+format = "single"
+
+[generic.bundle]
+file = "isiis_raw_images_and_segments.zip"
+extract-recursive = true
+
+[generic.bundle.meta]
+metadata-file = "preprocessed_metadata.csv"
+metadata-location = "preprocessed"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = [
+  "image-name",
+  "image-datetime",
+  "image-latitude",
+  "image-longitude",
+  "image-depth-meters",
+  "image-annotations",
+]
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.preprocessing]
+func = "preprocess_isiis_raw_images_and_segments"
+in-files = { zip-file = "isiis_raw_images_and_segments.zip" }
+
+[data-sharing]
+dsf-response-id = 99993
+dsf-dataset-id = "ISIIS"
+allow-geospatial-exploration = true
+allow-annotations = true

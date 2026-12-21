@@ -1,0 +1,50 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example ISIIS png frame crops short year geo 3"
+image-set-uuid = "29c133a44a104cf79768e5798ff6043d"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "ISIIS"
+image-set-sensor-family = "ISIIS"
+image-set-region = "Example Coast"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.tar.gz"
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-latitude", "image-longitude", "image-depth-meters"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[generic.preprocessing]
+func = "preprocess_isiis"
+in-files = { glob = "*.tar.gz", csv-file = "track_metadata.csv" }
+args = { variant = "png-frame-crops" }
+
+[data-sharing]
+dsf-response-id = 99815
+dsf-dataset-id = "isiis_png_frame_crops_short_year_geo_3"
+allow-geospatial-exploration = true
+allow-annotations = true

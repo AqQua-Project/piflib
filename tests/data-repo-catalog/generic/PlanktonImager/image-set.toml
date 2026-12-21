@@ -1,0 +1,56 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "PlanktonImager"
+image-set-uuid = "19d8b724a8e34b6a9a943deaafc30b20"
+image-set-handle = "TBD"
+image-set-sensor-family = "PlanktonImager"
+image-set-sensor = "PlanktonImager"
+image-set-copyright = "TBD"
+image-set-region = "Baltic Sea"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-depth-meters = 0
+image-pixel-size-um = 10
+
+[generic]
+format = "filesystem"
+
+# one zip per day
+[generic.workunits]
+glob = "*.zip"
+
+# one tar per 10 minutes of recording
+[generic.bundle]
+glob = "*/*.tar"
+
+# each tar also holds Background.tif and FlowCellEdges.tif, which are not particles
+[generic.bundle.images]
+extension = ".tif"
+glob = "RawImages/*.tif"
+
+[generic.bundle.meta]
+metadata-from-image-tags = true
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-latitude", "image-longitude"]
+
+[data-sharing]
+dsf-response-id = 99800
+dsf-dataset-id = "PlanktonImager"
+allow-geospatial-exploration = false
+allow-annotations = false

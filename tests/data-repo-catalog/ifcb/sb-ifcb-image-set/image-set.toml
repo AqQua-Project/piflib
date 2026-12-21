@@ -1,0 +1,42 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "sb-ifcb-image-set"
+image-set-handle = "TBD"
+image-set-sensor = "IFCB"
+image-set-sensor-family = "IFCB"
+image-set-region = "region"
+image-set-download-date = 2025-03-12
+image-set-spectral-resolution = "grayscale"
+image-set-uuid = "e64f3c79a2e842c2ba863e0e035b401d"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-depth-meters = 4
+image-latitude = 40.875
+image-longitude = -68.4375
+image-pixel-size-um = 0.37
+
+[data-sharing]
+dsf-response-id = 99994
+dsf-dataset-id = "sb-ifcb-image-set"
+allow-geospatial-exploration = true
+allow-annotations = true
+
+[ifcb.mapping]
+seabass-metadata = "XYZ_flow_thru_IFCB_plankton_and_particles.zip"
+
+[ifcb.mapping.fields.image-longitude]
+source-type = "hdr"
+source-name = "longitude"
+
+[ifcb.mapping.fields.image-latitude]
+source-type = "sb"
+source-name = "north_latitude"
+
+[ifcb.mapping.fields.image-depth-meters]
+source-type = "sb"
+source-name = "measurement_depth"

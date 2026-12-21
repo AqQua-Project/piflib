@@ -1,0 +1,12 @@
+2024/01/01 11:59:00.875  msg  ===> CPICS v1.1-20180608 compiled on Jan 01 2020 00:00:00 started <===
+2024/01/01 11:59:01.360  msg  CfgFile: ptgrey_cpics.cfg
+2024/01/01 11:59:01.360  msg      IntThresh=2, AreaThresh=200, FocusThresh=0.6, ImgPadding=0.3
+2024/01/01 11:59:01.360  msg      FrameRate=13, ShutterAutoMode=0, ShutterValue=1, GainAutoMode=0, GainValue=10, Gamma=.8, Brightness=1, WhiteBalanceAutoMode=0, WhiteBalanceRed=500, WhiteBalanceBlue=800, SharpnessAutoMode=0, Sharpness=1000, StrobeDuration=.05
+2024/01/01 11:59:01.360  msg      CalibPS=5.0, CalibDOF=10, CalibType=linear, CalibM=-10.0, CalibB=12.0, calcDDOF=6.0, calcVolume=0.8, calcSampleRate=10.0
+2024/01/01 11:59:01.360  msg      AuxInstPortPwr=1, LogAuxInstData=1,  UVledPwr=1,  UVcameraPwr=1
+2024/01/01 11:59:01.620  msg  cpics_onboot: setting rbrCtlMode PWRON
+2024/01/01 11:59:01.944  msg  RBR Monitor Started
+2024/01/01 12:00:01.944  msg  ---> CPICS Elapsed Time: 00:01:00  Total Images: 752  Total ROIs: 0  Saved ROIS: 0  Saved FF: 0
+2024/01/01 12:00:16.944  msg  ---> CPICS Elapsed Time: 00:01:15  Total Images: 975  Total ROIs: 0  Saved ROIS: 0  Saved FF: 0
+2024/01/01 13:00:01.944  msg  ---> CPICS Elapsed Time: 01:01:00  Total Images: 46800  Total ROIs: 0  Saved ROIS: 0  Saved FF: 0
+2024/01/01 13:00:16.944  msg  ---> CPICS Elapsed Time: 01:01:15  Total Images: 47025  Total ROIs: 0  Saved ROIS: 0  Saved FF: 0

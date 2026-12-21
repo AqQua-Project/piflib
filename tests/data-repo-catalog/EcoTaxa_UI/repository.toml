@@ -1,0 +1,11 @@
+[meta]
+repository-name = "EcoTaxa_UI"
+repository-uuid = "abdd168a-0b2c-4688-b258-24d9df1694aa"
+repository-type = "ecotaxa"
+
+[image-set-ids]
+a0db144fd577436ca73ee0d64bea1457 = 1
+0082c191ea934af4b601259a5d5c72a8 = 2
+5629ea7024ee487997442d68058fb811 = 3
+
+

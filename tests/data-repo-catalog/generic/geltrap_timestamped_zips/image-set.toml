@@ -1,0 +1,57 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example gel trap timestamped zips"
+image-set-uuid = "5d2a1883bdd74df7b0f03ff9a09cfda7"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-region = "Atlantic"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.zip"
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.preprocessing]
+func = "preprocess_timestamped_zips"
+in-files = { glob = "*.zip" }
+
+[data-sharing]
+dsf-response-id = 99810
+dsf-dataset-id = "geltrap_timestamped_zips"
+allow-geospatial-exploration = true
+allow-annotations = true

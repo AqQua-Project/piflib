@@ -1,0 +1,43 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example ISIIS crops"
+image-set-uuid = "9906a775c84b4a2499e6cf0985e7e9cf"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "ISIIS"
+image-set-sensor-family = "ISIIS"
+image-set-region = "Example Coast"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "single"
+
+[generic.bundle]
+file = "labelled_crops.tar.gz"
+
+[generic.bundle.meta]
+metadata-from-filename = 'Cam(?:Bottom|Top)-(?P<month>\d{2})-(?P<day>\d{2})-(?P<year>\d{4})-(?P<hour>\d{2})-(?P<minute>\d{2})-(?P<second>\d{2})'
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[data-sharing]
+dsf-response-id = 99815
+dsf-dataset-id = "isiis_single_targz"
+allow-geospatial-exploration = true
+allow-annotations = true

@@ -1,0 +1,52 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Cytobuoy"
+image-set-uuid = "82206ec3d1be41e886dda0c16e1fc54b"
+image-set-handle = "TBD"
+image-set-sensor-family = "CytoSense"
+image-set-sensor = "CytoSense Cytobuoy"
+image-set-copyright = "TBD"
+image-set-region = "Ligurian Sea"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = 43.70315
+image-longitude = 8.94862
+image-depth-meters = 20.0
+image-pixel-size-um = 0.28125
+
+[generic]
+format = "archive"
+archive-file = "20241119_cytosense.zip"
+
+# one run folder per workunit
+[generic.workunits]
+glob = "*"
+
+# The .cyz inside a run folder is the bundle. It is an archive in its own right, so
+# the reader unpacks its imaged particles the same way it unpacks a nested zip.
+[generic.bundle]
+glob = "*.cyz"
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[generic.bundle.meta]
+# `_extract_cyz` names each imaged particle
+# "particle-<id>_<YYYYmmdd>T<HHMMSS>_<microseconds>.jpg"
+metadata-from-filename = '_(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})T(?P<hour>\d{2})(?P<minute>\d{2})(?P<second>\d{2})_(?P<microsecond>\d{6})'
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[data-sharing]
+dsf-response-id = 99800
+dsf-dataset-id = "cytosense"
+allow-geospatial-exploration = false
+allow-annotations = false

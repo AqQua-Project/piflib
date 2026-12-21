@@ -1,0 +1,58 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example FlowCam date-prefixed runs"
+image-set-uuid = "39ada90d04e7492cbb835f2d16f168a1"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-region = "Example Estuary"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "archive"
+archive-file = "flowcam_runs.zip"
+
+[generic.workunits]
+glob = "*_A1"
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[generic.preprocessing]
+func = "preprocess_date_prefixed_directories"
+in-files = { zip-file = "flowcam_runs.zip" }
+
+[data-sharing]
+dsf-response-id = 99805
+dsf-dataset-id = "flowcam_date_prefixed_dirs"
+allow-geospatial-exploration = false
+allow-annotations = true

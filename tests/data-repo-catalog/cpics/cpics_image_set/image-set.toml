@@ -1,0 +1,48 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "cpics_image_set"
+image-set-handle = "https://example.org/cpics_image_set"
+image-set-sensor = "CPICS"
+image-set-sensor-family = "CPICS"
+image-set-region = "region"
+image-set-download-date = 2025-01-01
+image-set-spectral-resolution = "rgb"
+image-set-uuid = "ab32d0902a0c4fd8bd7ef1e1b9a0b80a"
+image-set-copyright = "TBD"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[data-sharing]
+dsf-response-id = 99989
+dsf-dataset-id = "cpics_image_set"
+allow-geospatial-exploration = true
+allow-annotations = true
+
+[image-defaults]
+image-depth-meters = 2
+image-latitude = 45.0
+image-longitude = -30.0
+image-pixel-size-um = 0.1
+
+[cpics.image-set-metadata]
+csv-file = "CPICSExtraVariables.csv"
+csv-fields = ["lat", "lon", "temp", "salinity", "depth"]
+timezone = "UTC"
+annotation-file = "class_labels.csv"
+annotation-image-column = "image"
+annotation-label-column = "class"
+
+[cpics.bundle-metadata]
+syslog-file = "*.syslog.txt"
+syslog-fields = ["elapsed-time", "total-images"]

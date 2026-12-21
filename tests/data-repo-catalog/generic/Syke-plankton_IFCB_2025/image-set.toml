@@ -1,0 +1,47 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Syke-plankton_IFCB_2025"
+image-set-uuid = "107703b58fd4402bb39bc8b0f4c02d43"
+image-set-handle = "https://zenodo.org/records/17601020"
+image-set-copyright = "Example Institute"
+image-set-contact = "Mia Mustermann"
+image-set-sensor = "IFCB"
+image-set-sensor-family = "IFCB"
+image-set-spectral-resolution = "grayscale"
+image-set-region = "Baltic Sea"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = 3.5
+
+[generic]
+format = "archive"
+archive-file = "Syke-plankton_IFCB_2025.zip"
+
+[generic.workunits]
+glob = "*"
+recursive = false
+
+[generic.bundle.meta]
+metadata-from-filename = '[^/]+/D(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})T(?P<hour>\d{2})(?P<minute>\d{2})(?P<second>\d{2})'
+timezone = "UTC"
+parent-as-label = true
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-annotations"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[data-sharing]
+dsf-response-id = 99801
+dsf-dataset-id = "Syke-plankton_IFCB_2025"
+allow-geospatial-exploration = true
+allow-annotations = true

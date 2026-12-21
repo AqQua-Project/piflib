@@ -1,0 +1,6 @@
+/* bold monospace code */
+code.bold,
+.literal.bold {
+  font-weight: bold;
+  font-family: monospace;
+}

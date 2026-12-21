@@ -1,0 +1,63 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Zooscan"
+image-set-handle = "Zooscan-handle"
+image-set-sensor = "Zooscan"
+image-set-sensor-family = "Zooscan"
+image-set-region = "region"
+image-set-copyright = "Max Mustermann"
+image-set-spectral-resolution = "rgb"
+image-set-uuid = "c3906420c0e545a29adcb51d494fa803"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+recursive = false
+glob = "*.zip"
+
+[generic.bundle]
+glob = "Zooscan*/*"
+recursive = false
+
+[generic.bundle.meta]
+metadata-file = "metadata.csv"
+metadata-location = "preprocessed"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = [
+  "image-name",
+  "image-datetime",
+  "image-latitude",
+  "image-longitude",
+  "image-depth-meters",
+  "image-pixel-size-um",
+]
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[generic.preprocessing]
+in-files = { glob = "*.zip" }
+args = { delimiter = '\s+' }
+func = "preprocess_zooscan"
+
+[data-sharing]
+dsf-response-id = 99998
+dsf-dataset-id = "Zooscan"
+allow-geospatial-exploration = true
+allow-annotations = true

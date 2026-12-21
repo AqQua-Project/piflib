@@ -1,0 +1,57 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example holographic station zips"
+image-set-uuid = "6cef87e680314657a5b95b8d26d9dd37"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "LISST-Holo2"
+image-set-sensor-family = "LISST-Holo2"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = 4.58
+
+[generic]
+format = "archive"
+archive-file = "holo_stations.zip"
+
+[generic.workunits]
+glob = "dataset_*.zip"
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+format = "csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = [
+  "image-name",
+  "image-datetime",
+  "image-latitude",
+  "image-longitude",
+  "image-depth-meters",
+  "image-annotations",
+]
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.preprocessing]
+func = "preprocess_station_zips_with_metadata_csv"
+in-files = { zip-file = "holo_stations.zip" }
+
+[data-sharing]
+dsf-response-id = 99812
+dsf-dataset-id = "holo_station_zips_metadata_csv"
+allow-geospatial-exploration = true
+allow-annotations = true

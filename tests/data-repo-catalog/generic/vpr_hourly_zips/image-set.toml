@@ -1,0 +1,70 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example VPR cruises"
+image-set-uuid = "2e912eec4ca941e6ba033d3ff8006066"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "VPR"
+image-set-sensor-family = "VPR"
+image-set-region = "region"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-pixel-size-um = nan
+image-depth-meters = nan
+image-latitude = nan
+image-longitude = nan
+
+[generic]
+format = "archive"
+archive-file = "vpr_cruises.zip"
+
+[generic.workunits]
+recursive = false
+glob = "vpr_cruises/*"
+
+[generic.bundle]
+glob = "*.zip"
+recursive = true
+
+[generic.bundle.meta]
+metadata-file = "metadata.csv"
+metadata-location = "preprocessed"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name"]
+image-longitude = "Lon"
+image-latitude = "Lat"
+[generic.bundle.meta.fields.image-datetime]
+name = "UTC"
+format = "%Y:%m:%d:%H:%M:%S.%f"
+[generic.bundle.meta.fields.image-depth-meters]
+name = "Depth[m]"
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.preprocessing]
+func = "preprocess_vpr"
+in-files = { zip-file = "vpr_cruises.zip" }
+args = { root-dir = "vpr_cruises" }
+
+[data-sharing]
+dsf-response-id = 99820
+dsf-dataset-id = "vpr_hourly_zips"
+allow-geospatial-exploration = true
+allow-annotations = true

@@ -1,0 +1,58 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example gel trap sample zips"
+image-set-uuid = "cbaa399475d5447b8e1cfff7a7cebedc"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-region = "Example Sea"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "archive"
+archive-file = "geltrap_samples.zip"
+
+[generic.workunits]
+glob = "geltrap_samples/*_color.zip"
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-latitude", "image-longitude", "image-depth-meters", "image-pixel-size-um"]
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.preprocessing]
+func = "preprocess_sample_zips_xlsx"
+in-files = { zip-file = "geltrap_samples.zip" }
+
+[data-sharing]
+dsf-response-id = 99809
+dsf-dataset-id = "geltrap_sample_zips_xlsx"
+allow-geospatial-exploration = true
+allow-annotations = true

@@ -1,0 +1,43 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example LISST-Holo ROI zips"
+image-set-uuid = "5af6ae047f1648ab9c734a19d2be94ff"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "LISST-Holo2"
+image-set-sensor-family = "LISST-Holo2"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.zip"
+recursive = false
+
+[generic.bundle.meta]
+metadata-from-filename = '(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})_(?P<hour>\d{2})_(?P<minute>\d{2})_(?P<second>\d{2})'
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[data-sharing]
+dsf-response-id = 99811
+dsf-dataset-id = "holo_roi_zips"
+allow-geospatial-exploration = false
+allow-annotations = true

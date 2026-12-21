@@ -1,0 +1,404 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "Example PIF dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "description": "An example of a dataset in the Plankton Imaging Format (PIF): billions of ROIs recorded by various instruments in various settings.",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://example.org/pif-dataset",
+  "version": "0.1.0",
+  "distribution": [
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-set-meta-files",
+      "encodingFormat": "application/json",
+      "includes": "*/*/image-set.json",
+      "description": "The per-image-set metadata written on conversion (`image-set.json`)."
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-meta-files",
+      "description": "The per-work-unit image metadata tables. TEMPORARY: `includes` is narrowed to the `-meta-` token so that the sibling `-annotations-` table is not picked up and fed to this record set as if it were image metadata. A plain `*.parquet` belongs here once the annotations table is described as a record set of its own -- the point is to read annotations eventually, not to hide them. (`excludes` would say this more directly, but mlcroissant parses and then ignores it.)",
+      "encodingFormat": "application/x-parquet",
+      "includes": "*/*/*-meta-*.parquet"
+    },
+    {
+      "@type": "cr:FileSet",
+      "@id": "image-files",
+      "encodingFormat": "http://www.lmdb.tech/doc/",
+      "includes": "*/*/*.lmdb"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "image-meta",
+      "key": {
+        "@id": "image-lmdb-key"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "image-lmdb-key",
+          "description": "Key in LDMB file.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-lmdb-key"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-name",
+          "description": "A unique name for the image (e.g., image<datetime><location>_1.png).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-region",
+          "description": "Region where the data comes from (e.g. *NECS* (Longhurst) or *404* (Abell), may be calculated from lat/lon.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-region"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-datetime",
+          "description": "Full UTC datetime of image acquisition (or start time of a video) as in ISO8601. The default format here is `YYYY-MM-DD hh:mm:ss.sss` with a space between date and time as in ISO 8601:2004.",
+          "dataType": "sc:DateTime",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-datetime"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-latitude",
+          "description": "Y-coordinate of the camera center in decimal degrees, limits [-90, 90].",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-latitude"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-longitude",
+          "description": "X-coordinate of the camera center in decimal degrees, limits [-180, 180].",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-longitude"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-depth-meters",
+          "description": "Depth of the camera center below the water surface in meters, positive downwards (0 at the surface, 10 for 10 m below it).",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-depth-meters"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-pixel-size-um",
+          "description": "Average side-length of one pixel (assuming squares) of an image in micro-meters.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-pixel-size-um"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-height",
+          "description": "Image height in number of pixels (automatically added during conversion).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-height"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-width",
+          "description": "Image width in number of pixels (automatically added during conversion).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-width"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-hash-sha256",
+          "description": "SHA-256 hash (hex) of the image as stored in the LMDB: the blosc2 frame, whose header also carries the image's metadata, including its UUID (automatically added during conversion).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-hash-sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-uuid",
+          "description": "UUID of the image (automatically added during conversion).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-solartime",
+          "description": "Local solar time of image acquisition with “[s]” precision (automatically added during conversion).",
+          "dataType": "sc:Time",
+          "source": {
+            "fileSet": {
+              "@id": "image-meta-files"
+            },
+            "extract": {
+              "column": "image-solartime"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "image-set-meta",
+      "key": {
+        "@id": "image-set-uuid"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-uuid",
+          "description": "UUID of the image set.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-uuid"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-name",
+          "description": "Name of the image set.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-handle",
+          "description": "Persistent handle (URL) of the image set.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-handle"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-copyright",
+          "description": "Copyright statement of the image set.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-copyright"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-sensor",
+          "description": "Sensor (instrument) that recorded the image set.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-sensor"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-sensor-family",
+          "description": "Family of the sensor that recorded the image set.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-sensor-family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-spectral-resolution",
+          "description": "Spectral resolution of the images (e.g. grayscale, RGB).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-spectral-resolution"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-num-items",
+          "description": "Number of images in the image set (automatically added during conversion).",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.meta.image-set-num-items"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "image-set-conversion-status",
+          "description": "Outcome of the last conversion run (automatically added during conversion).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "image-set-meta-files"
+            },
+            "extract": {
+              "jsonPath": "$.conversion.status"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

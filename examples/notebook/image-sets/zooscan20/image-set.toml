@@ -1,0 +1,47 @@
+# A plain zip of images in one folder per class. Nothing in it says what the
+# metadata is, so this set needs the `generic` reader and a [generic] section.
+
+[meta]
+image-set-name = "ZooScan20"
+image-set-uuid = "3c6e0b8a-91d4-4f57-a2c8-7d15e4b90a42"
+image-set-handle = "https://doi.org/10.5281/zenodo.23310796"
+image-set-copyright = "Womack et al. (CC-BY-4.0)"
+image-set-sensor = "ZooScan"
+image-set-sensor-family = "ZooScan"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+# PIF requires these fields for every image. The zip does not contain them, so
+# they are declared unknown (`nan`) rather than guessed. A real value here would
+# apply to every image of the set. (The datetime is read from file names below.)
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+# "single": the whole set is one archive, which is one bundle.
+format = "single"
+
+[generic.bundle]
+file = "zooscan20.zip"
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[generic.bundle.meta]
+# The name of the folder an image is in becomes its whole-image label.
+parent-as-label = true
+
+# File names look like `wp220071031_d2_1_209.jpg`; the digits after `wp2` are the
+# sampling date. Only the date is known, not the time of day.
+metadata-from-filename = 'wp2(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})'
+datetime-allow-date-only = true
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-annotations"]

@@ -1,0 +1,64 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example PlanktoScope tows"
+image-set-copyright = "Mia Mustermann; Max Mustermann"
+image-set-uuid = "d5dcc17971724f58b24363ba825cac01"
+image-set-handle = "TBD"
+image-set-sensor = "PlanktonScope"
+image-set-sensor-family = "PlanktonScope"
+image-set-region = "marine/Example Sea"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-pixel-size-um = 20.0
+
+[generic]
+format = "archive"
+archive-file = "planktoscope_tows.zip"
+
+[generic.workunits]
+recursive = false
+glob = "tows/*"
+
+[generic.bundle]
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+format = "csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name"]
+image-latitude = "Latitude"
+image-longitude = "Longitude"
+image-depth-meters = "Depth_m"
+image-datetime = "TimeStamp"
+
+[generic.bundle.images]
+extension = ".jpeg"
+
+[generic.preprocessing]
+in-files = { zip-file = "planktoscope_tows.zip" }
+args = { glob = "tows/*" }
+func = "preprocess_planktoscope"
+
+[data-sharing]
+dsf-response-id = 99818
+dsf-dataset-id = "planktoscope_dated_dirs_csv"
+allow-geospatial-exploration = true
+allow-annotations = true

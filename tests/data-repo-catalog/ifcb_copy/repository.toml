@@ -1,0 +1,11 @@
+[meta]
+repository-name = "Example_IFCB2"
+repository-type = "ifcb"
+repository-uuid = "4f6a747882685d6dae038b202721e082"
+
+[image-set-defaults]
+image-set-copyright = "Max Mustermann"
+
+[image-set-ids]
+a7babd8559284991af906286d46ce588 = 0
+fe50bf38b1314932905c890807ee93de = 1

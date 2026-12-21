@@ -1,0 +1,50 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example IFCB class, ROI and station csv"
+image-set-handle = "TBD"
+image-set-sensor = "IFCB"
+image-set-sensor-family = "IFCB"
+image-set-spectral-resolution = "grayscale"
+image-set-copyright = "TBD"
+image-set-region = "Region"
+image-set-uuid = "6b8535db48d14357951bfbc81944f181"
+
+[[meta.image-set-channel]]
+kind = "brightfield"
+name = "grayscale"
+
+[image-defaults]
+image-pixel-size-um = 0.37
+image-depth-meters = 0
+
+[generic]
+format = "single"
+
+[generic.bundle]
+file = "IFCB_images.zip"
+
+[generic.bundle.meta]
+# note single quotes (') -> literal strings, for regex
+metadata-from-filename = 'D(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})T(?P<hour>\d{2})(?P<minute>\d{2})(?P<second>\d{2})_IFCB'
+parent-as-label = true
+metadata-file = "preprocessed_metadata.csv"
+metadata-location = "preprocessed"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-annotations", "image-latitude", "image-longitude"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[generic.preprocessing]
+in-files = { csv-file = "list_of_images.csv" }
+func = "preprocess_class_roi_station_csv"
+args = { stations = { "Station A" = [44.12, -30.25], "Station B" = [44.05, -30.4], "Station C" = [44.2, -30.1] } }
+
+[data-sharing]
+dsf-response-id = 99993
+dsf-dataset-id = "ifcb_class_roi_station_csv"
+allow-geospatial-exploration = true
+allow-annotations = true

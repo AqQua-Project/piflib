@@ -1,0 +1,59 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example FlowCam image library"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-region = "region"
+image-set-spectral-resolution = "rgb"
+image-set-uuid = "ce2336bbfe644c8bbbbb127a0b48f4d1"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-pixel-size-um = -9999.0
+image-depth-meters = -9999.0
+image-latitude = nan
+image-longitude = nan
+
+[generic]
+format = "single"
+
+[generic.bundle]
+file = "image_lib_v1.0.zip"
+recursive = true
+extract-recursive = true
+
+[generic.bundle.meta]
+format = "csv"
+metadata-location = "preprocessed"
+metadata-file = "preprocessed_metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[generic.preprocessing]
+func = "preprocess_labelled_image_zip_with_stations"
+in-files = { zip-file = "image_lib_v1.0.zip", csv-file = "stations.csv" }
+
+[data-sharing]
+dsf-response-id = 99993
+dsf-dataset-id = "flowcam_image_library"
+allow-geospatial-exploration = true
+allow-annotations = true

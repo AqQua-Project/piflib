@@ -1,0 +1,56 @@
+# We only import base classes here, specialized subclasses are imported by Repository.from_path on demand.
+from piflib.core.base import (
+    ImageAccessor,
+    ImageBundle,
+    ImageSet,
+    MaskAccessor,
+    Repository,
+    RepositoryCatalog,
+    SimpleWorkUnit,
+    Settings,
+    WorkUnit,
+    lmdb_key_initial,
+    open_image_set,
+    reader_class,
+    reader_names,
+    register_reader,
+    setup_logging,
+)
+from piflib.core.ids import assign_ids
+from piflib.core.metadata_schema import (
+    ANNOTATION_COLS,
+    CALCULATED_COLS,
+    CONVERSION_COLS,
+    GEOSPATIAL_EXPLORATION_COLS,
+    METADATA_SCHEMA,
+    OPTIONAL_COLS,
+    REQUIRED_COLS,
+)
+from piflib.core.plugins import PluginError
+
+__all__ = [
+    "ANNOTATION_COLS",
+    "CALCULATED_COLS",
+    "CONVERSION_COLS",
+    "GEOSPATIAL_EXPLORATION_COLS",
+    "METADATA_SCHEMA",
+    "OPTIONAL_COLS",
+    "REQUIRED_COLS",
+    "ImageAccessor",
+    "ImageBundle",
+    "ImageSet",
+    "MaskAccessor",
+    "PluginError",
+    "Repository",
+    "RepositoryCatalog",
+    "SimpleWorkUnit",
+    "Settings",
+    "WorkUnit",
+    "assign_ids",
+    "lmdb_key_initial",
+    "open_image_set",
+    "reader_class",
+    "reader_names",
+    "register_reader",
+    "setup_logging",
+]

@@ -1,0 +1,18 @@
+[meta]
+repository-name = "IFCB"
+repository-type = "ifcb"
+# optional
+# repository-uuid = "a815b6ce92b959e6ad0aa8ce2ac39fef"
+
+# optional
+# [image-set-defaults]
+# image-set-sensor = "IFCB"
+# ...
+
+# optional
+# [image-defaults]
+# image-latitude = 42.42
+# ...
+
+[image-set-ids]
+047ff852a555458190f13bb000a6d784 = 0

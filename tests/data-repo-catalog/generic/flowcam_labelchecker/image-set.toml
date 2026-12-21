@@ -1,0 +1,71 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example FlowCam LabelChecker"
+image-set-uuid = "13038910f1494bb29341c6d7264ab07b"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "archive"
+archive-file = "flowcam_labelchecker.zip"
+
+[generic.workunits]
+glob = "runs/*"
+recursive = false
+
+[generic.bundle.meta]
+format = "csv"
+glob = "*.csv"
+glob-exclude = ["*_summary.csv", "LabelChecker*.csv"]
+metadata-location = "contained"
+timezone = "UTC"
+
+[generic.bundle.meta.annotations]
+glob = "LabelChecker*.csv"
+join-column = "Id"
+label-column = "LabelTrue"
+
+[generic.bundle.meta.fields]
+select = []
+"image-source" = "Filename"
+"image-datetime" = "Timestamp"
+"image-crop-x" = "SaveX"
+"image-crop-y" = "SaveY"
+"image-crop-width" = "PixelW"
+"image-crop-height" = "PixelH"
+"image-annotations" = "LabelTrue"
+
+[generic.bundle.meta.fields.image-name]
+name = "Filename"
+idx = "Id"
+
+[generic.bundle.images]
+extension = ".tif"
+
+[data-sharing]
+dsf-response-id = 99806
+dsf-dataset-id = "flowcam_labelchecker"
+allow-geospatial-exploration = false
+allow-annotations = true

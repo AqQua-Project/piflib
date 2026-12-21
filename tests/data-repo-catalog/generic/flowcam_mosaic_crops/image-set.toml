@@ -1,0 +1,72 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example FlowCam mosaics"
+image-set-uuid = "01c0c50876a443c9b66454472128d74d"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "archive"
+archive-file = "flowcam_mosaics.zip"
+
+[generic.workunits]
+glob = "flowcam_mosaics/*"
+recursive = false
+
+[generic.bundle.meta]
+format = "csv"
+glob = "*.csv"
+glob-exclude = ["*_summary.csv", "LabelChecker*.csv"]
+metadata-location = "contained"
+timezone = "UTC"
+
+[generic.bundle.meta.annotations]
+glob = "LabelChecker*.csv"
+join-column = "Particle ID"
+annotation-join-column = "Id"
+label-column = "LabelTrue"
+
+[generic.bundle.meta.fields]
+select = []
+"image-source" = "Image File"
+"image-datetime" = "Timestamp"
+"image-crop-x" = "Image X"
+"image-crop-y" = "Image Y"
+"image-crop-width" = "Image Width"
+"image-crop-height" = "Image Height"
+"image-annotations" = "LabelTrue"
+
+[generic.bundle.meta.fields.image-name]
+name = "Image File"
+idx = "Particle ID"
+
+[generic.bundle.images]
+extension = ".tif"
+
+[data-sharing]
+dsf-response-id = 99806
+dsf-dataset-id = "flowcam_mosaic_crops"
+allow-geospatial-exploration = false
+allow-annotations = true

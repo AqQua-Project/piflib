@@ -1,0 +1,61 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "image-stream-test"
+image-set-uuid = "42045bde1e5c41a6b027f949462e0d37"
+image-set-copyright = "TBD"
+image-set-handle = "TBD"
+image-set-sensor = "Cytek Amnis"
+image-set-sensor-family = "Cytek Amnis"
+image-set-spectral-resolution = "multi-spectral"
+
+# Only the brightfield channel (index 4 from the 6-channel TIFF)
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+[meta.image-set-channel.reader]
+source-channel-index = 4
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = 0.5
+image-datetime = nan
+
+[generic]
+format = "filesystem"
+
+[generic.preprocessing]
+func = "preprocess_imagestream_meta_csv_to_bundle_defaults"
+in-files = { meta = "meta.csv" }
+# the archives interleave each image with its mask
+args = { lookup-column = "filename", timezone = "UTC", pair-masks = true }
+
+# Each ZIP in data_path (raw/) is its own workunit and bundle
+[generic.workunits]
+glob = "*.zip"
+
+# written by `pair-masks`; globbing the archive would list the masks as images
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+
+[generic.bundle.meta.fields]
+select = ["image-name"]
+
+[generic.bundle.images]
+extension = ".tif"
+use-tifffile = true
+
+# Almost every mask is one binary plane per channel, united into the image's single
+# object. The rare mask holding several ids is assumed to number them consistently
+# across channels, which the instrument does not promise.
+[generic.bundle.masks]
+norm-type = "instance-labels"
+
+[data-sharing]
+dsf-response-id = 99999
+dsf-dataset-id = "zipped-stream-image"
+allow-geospatial-exploration = true
+allow-annotations = true

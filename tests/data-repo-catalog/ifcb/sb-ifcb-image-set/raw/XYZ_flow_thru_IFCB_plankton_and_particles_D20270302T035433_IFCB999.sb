@@ -1,0 +1,66 @@
+/begin_header
+/received=20250923
+/identifier_product_doi=NA
+/investigators=Mia_Mustermann
+/affiliations=Example_Institute
+/contact=mia.mustermann@example.org
+/experiment=EXAMPLE_EXPERIMENT
+/cruise=XX0000
+/station=NA
+/data_file_name=XYZ_flow_thru_IFCB_plankton_and_particles_D20270302T035433_IFCB999.sb
+/documents=example_checklist.docx,example_protocol.docx
+/calibration_files=no_cal_files
+/eventID=D20270302T035433_IFCB999
+/data_type=flow_thru
+/instrument_model=Imaging_FlowCytobot_IFCB999
+/instrument_manufacturer=McLane_Research_Laboratories_Inc
+/data_status=final
+/start_date=20270302
+/end_date=20270302
+/start_time=03:54:33[GMT]
+/end_time=03:54:33[GMT]
+/north_latitude=12.8801[DEG]
+/south_latitude=12.8801[DEG]
+/east_longitude=88.8448[DEG]
+/west_longitude=88.8448[DEG]
+/wt=31.292
+/sal=33.2929
+/water_depth=NA
+/measurement_depth=3
+/volume_sampled_ml=5
+/volume_imaged_ml=4.4908
+/pixel_per_um=2.7488
+/associated_archives=example_raw_images_metadata.tgz
+/associated_archive_types=planktonic
+/length_representation_instrument_varname=MajorAxisLength
+/width_representation_instrument_varname=MinorAxisLength
+/missing=-9999
+/delimiter=comma
+!
+! Example experiment, cruise XX0000
+!
+! IFCB trigger mode: chlorophyll fluorescence (PMTB)
+! Concentration: 1
+!
+! Flags defined in the protocol document.
+! Flag: 1
+!
+! The associated_archives file points to the sample folder, which contains a
+! metadata .csv and all plankton .png images in the sample.
+!
+! Stored in blob: True
+!
+! If the 'stored in blob' variable above is true, access each image directly
+! from the associatedMedia string by copy and pasting it into your browser.
+!
+! ifcbUTOPIA organization: https://github.com/ifcb-utopia
+! Data pipeline and analysis resources in data-pipeline repository.
+!
+! Files include automated taxonomic classification via a trained CNN:
+! https://doi.org/10.5281/zenodo.15547966
+!
+/fields=associatedMedia,data_provider_category_automated,scientificName_automated,scientificNameID_automated,prediction_score_automated_category,biovolume,area_cross_section,length_representation,width_representation,equivalent_spherical_diameter
+/units=none,none,none,none,none,um^3,um^2,um,um,um
+/end_header
+https:/example.org/ifcb/ml/D20270302T035433_IFCB999/D20270302T035433_IFCB999_00002.png,Unidentified_Living,UWPT:Unidentified_Living,urn:lsid:marinespecies.org:taxname:1,0.9801396,24.470,15.367,7.064,3.107,6.673
+https:/example.org/ifcb/ml/D20270302T035433_IFCB999/D20270302T035433_IFCB999_00003.png,Unidentified_Living,UWPT:Unidentified_Living,urn:lsid:marinespecies.org:taxname:1,0.9911587,71.211,29.134,4.111,4.619,5.688

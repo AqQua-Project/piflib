@@ -1,0 +1,50 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example ISIIS jpeg frame dirs geo 4"
+image-set-uuid = "f0133af786eb4075a7d55800c5328ea9"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "ISIIS"
+image-set-sensor-family = "ISIIS"
+image-set-region = "Example Coast"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.tar.gz"
+recursive = false
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-latitude", "image-longitude", "image-depth-meters"]
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[generic.preprocessing]
+func = "preprocess_isiis"
+in-files = { glob = "*.tar.gz", csv-file = "track_metadata.csv" }
+args = { variant = "jpeg-frame-dirs" }
+
+[data-sharing]
+dsf-response-id = 99815
+dsf-dataset-id = "isiis_jpeg_frame_dirs_geo_4"
+allow-geospatial-exploration = true
+allow-annotations = true

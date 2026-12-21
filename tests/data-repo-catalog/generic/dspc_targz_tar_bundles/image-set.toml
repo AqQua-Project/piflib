@@ -1,0 +1,51 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example DSPC lake series"
+image-set-sensor-family = "DSPC (Dual-magnification Scripps Plankton Camera)"
+image-set-copyright = "Example Institute"
+image-set-handle = "TBD"
+image-set-num-items = 265_000_000
+image-set-region = "Example Lake"
+image-set-sensor = "DSPC"
+image-set-aquatic-system = "limnic"
+image-set-uuid = "4c4cc9d0aa854e2688aa61842f20baff"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = 3
+image-pixel-size-um = nan
+#image-pixel-size-um= 5p0x= 0.62 0p5x= 6.2 um
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "raw_data_*.tar.gz"
+recursive = false
+
+[generic.bundle]
+glob = "*/0000000000.tar"
+bundle-name-depth = 2
+
+[generic.bundle.meta]
+metadata-from-filename = 'SPC-LAKE1-[^-]+-(?P<timestamp>\d+)-'
+timestamp-unit = "us"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".tif"
+
+[data-sharing]
+dsf-response-id = 99803
+dsf-dataset-id = "dspc_targz_tar_bundles"
+allow-geospatial-exploration = false
+allow-annotations = true

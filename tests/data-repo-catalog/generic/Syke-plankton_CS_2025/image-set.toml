@@ -1,0 +1,53 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Syke-plankton_CS_2025"
+image-set-uuid = "94bbffe55c974826aa6abacb426d7fe6"
+image-set-handle = "TBD"
+image-set-copyright = "Example Institute"
+image-set-sensor = "CytoSense"
+image-set-sensor-family = "CytoSense"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = 59.780667
+image-longitude = 21.368833
+image-depth-meters = 4.5
+image-pixel-size-um = 3.3
+
+[generic]
+format = "archive"
+archive-file = "Annotated_CS_images.zip"
+
+[generic.workunits]
+glob = "Annotated_CS_images"
+recursive = false
+
+[generic.bundle.meta]
+metadata-from-filename = '[^/]+/\S+ (?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2}) (?P<hour>\d{2})h(?P<minute>\d{2})'
+timezone = "UTC"
+parent-as-label = true
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime", "image-annotations"]
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[data-sharing]
+dsf-response-id = 99801
+dsf-dataset-id = "Syke-plankton_CS_2025"
+allow-geospatial-exploration = true
+allow-annotations = true

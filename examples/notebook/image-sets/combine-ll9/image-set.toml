@@ -1,0 +1,31 @@
+# EcoTaxa UI export: the reader knows the layout of the export, so there is no
+# [generic] section. It only needs to be told what the data *is*.
+
+[meta]
+# Identity. The uuid has to be unique and should never change once data has been
+# converted; make a new one with `uuidgen`.
+image-set-name = "COMBINE 2025 LL9 PlanktoScope"
+image-set-uuid = "9f1c2a54-3b7e-4d0a-8c61-5a2e7b3d9c10"
+image-set-handle = "https://doi.org/10.5281/zenodo.24191908"
+image-set-copyright = "Makatun, Tasala, Weydmann-Zwolicka, Lehtiniemi (CC-BY-4.0)"
+
+# The sensor family selects the rules that find pixel size (and, for some
+# instruments, sampled volume) in the instrument-specific EcoTaxa columns.
+# For PlanktoScope the pixel size comes from `process_pixel`.
+image-set-sensor = "PlanktoScope"
+image-set-sensor-family = "PlanktoScope"
+
+# What the images look like. One [[...image-set-channel]] per image channel.
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"

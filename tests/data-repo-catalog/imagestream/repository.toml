@@ -1,0 +1,7 @@
+[meta]
+repository-name = "image-stream"
+repository-type = "generic"
+repository-uuid = "ece884c17ade5b7facc933b1c7675963"
+
+[image-set-ids]
+42045bde1e5c41a6b027f949462e0d37 = 1

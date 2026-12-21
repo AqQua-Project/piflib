@@ -1,0 +1,49 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example IFCB class folders"
+image-set-handle = "TBD"
+image-set-sensor = "IFCB188"
+image-set-sensor-family = "IFCB"
+image-set-region = "Example Coast"
+image-set-spectral-resolution = "grayscale"
+image-set-copyright = "somebody"
+image-set-uuid = "dc170ddeab2d48cb97c428f7c9be4331"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-depth-meters = 4
+image-latitude = 40.875
+image-longitude = -68.4375
+image-pixel-size-um = 0.37
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.zip"
+
+[generic.bundle.meta]
+parent-as-label = true
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.preprocessing]
+in-files = { glob = "*.zip" }
+func = "preprocess_day_of_year_filenames" 
+
+[generic.bundle.images]
+extension = ".png"
+
+[data-sharing]
+dsf-response-id = 99817
+dsf-dataset-id = "mvco_benchmark"
+allow-geospatial-exploration = true
+allow-annotations = true

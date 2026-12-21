@@ -1,0 +1,53 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example labelled SPC images"
+image-set-uuid = "7553140090d244d39aeeeabe16ecef5f"
+image-set-handle = "TBD"
+image-set-copyright = "Mia Mustermann"
+image-set-sensor = "SPC"
+image-set-sensor-family = "SPC (Scripps Plankton Camera)"
+image-set-region = "Example Shore"
+image-set-spectral-resolution = "rgb"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "archive"
+archive-file = "spc_labelled.zip"
+
+[generic.workunits]
+glob = "*"
+recursive = false
+
+[generic.bundle.meta]
+metadata-from-filename = 'SPC[A-Z0-9]*-(?P<timestamp>\d+)-'
+timestamp-unit = "s"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+
+[generic.bundle.images]
+extension = ".png"
+
+[data-sharing]
+dsf-response-id = 99819
+dsf-dataset-id = "spc_png_epoch_seconds"
+allow-geospatial-exploration = true
+allow-annotations = true

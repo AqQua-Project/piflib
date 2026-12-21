@@ -1,0 +1,64 @@
+aqqua-internal = true
+
+[meta]
+image-set-uuid = "679d9dd2c3c14aecb5bc627388469a44"
+image-set-name = "Example PlanktoScope EcoTaxa exports"
+image-set-copyright = "Mia Mustermann"
+image-set-handle = "TBD"
+image-set-sensor = "PlanktoScope"
+image-set-sensor-family = "PlanktoScope"
+image-set-spectral-resolution = "rgb"
+image-set-aquatic-system = "limnic"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "archive"
+archive-file = "planktoscope_lake.zip"
+
+[generic.workunits]
+glob = "*_corrected.zip"
+recursive = true
+
+[generic.bundle.meta]
+metadata-file = "ecotaxa_export.tsv"
+format = "csv"
+timezone = "UTC"
+
+[generic.bundle.meta.reader.csv]
+sep = "\t"
+skiprows = [1]
+
+[generic.bundle.meta.fields]
+image-name = "img_file_name"
+image-datetime = "acq_local_datetime"
+image-latitude = "object_lat"
+image-longitude = "object_lon"
+
+[generic.bundle.meta.fields.image-depth-meters]
+name = "object_depth_min"
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[data-sharing]
+dsf-response-id = 99992
+dsf-dataset-id = "planktoscope_ecotaxa_tsv"
+allow-geospatial-exploration = true
+allow-annotations = true

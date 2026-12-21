@@ -1,0 +1,24 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "ZooScan Example"
+image-set-uuid = "0082c191ea934af4b601259a5d5c72a8"
+image-set-handle = "https://ecotaxa.example.org/prj/99902"
+image-set-sensor = "Zooscan"
+image-set-sensor-family = "ZooScan"
+image-set-spectral-resolution = "grayscale"
+image-set-copyright = "Mia Mustermann"
+
+[[meta.image-set-channel]]
+name = "Grayscale"
+kind = "brightfield"
+inverted = false
+
+[data-sharing]
+dsf-response-id = 99986
+dsf-dataset-id = "zooscan-unsplit-export"
+allow-geospatial-exploration = true
+allow-annotations = true
+
+[image-defaults]
+image-depth-meters = 100

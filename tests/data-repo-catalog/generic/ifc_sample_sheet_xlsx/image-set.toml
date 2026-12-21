@@ -1,0 +1,48 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example IFC harbour time series"
+image-set-uuid = "7c20b250d8234e2a82ea8fed07ebe69b"
+image-set-handle = "TBD"
+image-set-copyright = "Mia Mustermann; Max Mustermann"
+image-set-sensor = "IFC"
+image-set-sensor-family = "IFC"
+image-set-spectral-resolution = "grayscale"
+image-set-region = "Example Harbour"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-pixel-size-um = 0.33
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.zip"
+
+[generic.bundle]
+glob = "*/"
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.bundle.meta]
+parent-as-label = true
+timezone = "Europe/Madrid"
+
+[generic.bundle.meta.fields]
+select = ["image-name"]
+
+[generic.preprocessing]
+func = "preprocess_dataset_identifier_xlsx"
+in-files = { metadata_file = "sample_metadata.xlsx" }
+args = { dataset_type = "ch" }
+
+[data-sharing]
+dsf-response-id = 99814
+dsf-dataset-id = "ifc_sample_sheet_xlsx"
+allow-geospatial-exploration = true
+allow-annotations = true

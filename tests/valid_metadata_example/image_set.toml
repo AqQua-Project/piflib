@@ -1,0 +1,132 @@
+# optional
+# image-set-conversion-completed = 2025-03-12
+
+aqqua-internal = true
+
+[meta]
+image-set-name = "plain-ifcb-image-set"
+# optional
+image-set-uuid = "047ff852a555458190f13bb000a6d784"
+image-set-handle = "https://example.org/image-set"
+image-set-copyright = "random-value"
+image-set-sensor = "IFCB"
+image-set-sensor-family = "IFCB"
+image-set-spectral-resolution = "multi-spectral"
+# optional
+# image-set-redacted-fields = ["image-annotations"]
+image-set-region = "region"
+# optional
+# image-set-contact = "max.mustermann@example.org"
+# optional
+# image-set-download-date = 2025-03-12
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+[meta.image-set-channel.reader]
+source-channel-index = 0
+# optional
+# [meta.image-set-channel.display]
+# color = "red"
+# optional
+# [meta.image-set-channel.illumination]
+# optional
+# wavelength-nm = 523
+# optional
+# power-w = 4
+# optional
+# [meta.image-set-channel.detector]
+# optional
+# wavelength-nm = 842
+# optional
+# gain-db = 3.1
+# optional
+# exposure-time-ms = 1.23
+# optional
+# response-curve = "linear" # or "logarithmic"
+# optional
+# [meta.image-set-channel.statistics]
+# min = 0
+# max = 255
+# mean = 4.3
+# std = 5.6
+# optional
+# bg = 2
+# optional
+# percentile-0-1 = 0.4
+# optional
+# percentile-1 = 1.4
+# optional
+# percentile-99 = 65
+# optional
+# percentile-99-9 = 123
+
+# optional
+# [image-defaults]
+# optional
+# image-region = ASDF
+# optional
+# image-datetime = some date and time
+# optional
+# image-latitude = 42.42
+# optional
+# image-longitude = 42.42
+# optional
+# image-depth-meters = 42.42
+# optional
+# image-pixel-size-um = 42.42
+
+[data-sharing]
+dsf-response-id = 1234
+dsf-dataset-id = "some name"
+allow-geospatial-exploration = true
+allow-annotations = false
+
+# optional
+# [ifcb]
+# optional
+# nested-bins = true
+# optional
+# [ifcb.mapping]
+# csv-file = "metadata.csv"
+# bin-col = "pid"
+# [ifcb.mapping.fields.image-latitude] # at least one entry
+# source-type = "csv" # or "hdr"
+# source-name = "latitude"
+
+# optional
+# [generic]
+# optional
+# [generic.workunits]
+# glob = "*.zip"
+# optional
+# nested = true
+# optional
+# recursive = false
+
+# optional
+# [generic.bundle]
+# glob = "*.zip"
+# optional
+# recursive = false
+# optional
+# [generic.bundle.meta]
+# glob = "*.zip"
+# format = "zip"
+# optional
+# recursive = false
+# optional
+# [generic.bundle.meta.reader]
+# [generic.bundle.meta.reader.text]
+# delimiter = '\s+'
+# optional
+# [generic.bundle.meta.match]
+# filename-column = "image-name"
+# optional
+# [generic.bundle.meta.fields.image-name]
+# name = "Label"
+# idx = "index"
+
+# optional
+# [generic.bundle.images]
+# extension = ".jpg"

@@ -1,0 +1,67 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example FlowCam sample table"
+image-set-copyright = "TBD"
+image-set-handle = "TBD"
+image-set-region = "Example Bay"
+image-set-sensor = "FlowCam"
+image-set-sensor-family = "FlowCam"
+image-set-spectral-resolution = "rgb"
+image-set-uuid = "5e94b68d8f4a486eb6661063a9f6ba24"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[generic]
+format = "archive"
+archive-file = "FC_04x.zip"
+
+[generic.workunits]
+glob = "FC_04x"
+recursive = false
+
+[generic.bundle]
+glob = "*.*.*"
+recursive = false
+
+[generic.bundle.meta]
+metadata-from-filename = '(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})'
+timezone = "UTC"
+datetime-allow-date-only = true
+
+[generic.bundle.meta.annotations]
+metadata-location = "preprocessed"
+metadata-file = "annotations.csv"
+join-column = "image-name"
+label-column = "Class"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+image-annotations = "Class"
+
+[generic.bundle.images]
+extension = ".jpg"
+
+[generic.preprocessing]
+func = "preprocess_flowcam_sample_table"
+[generic.preprocessing.in-files]
+zip-file = "FC_04x.zip"
+[generic.preprocessing.args]
+csv-file = "FC_04x/FC_04x.csv"
+annotations-csv-file = "FC_04x/annotations_04x.csv"
+
+[data-sharing]
+dsf-response-id = 99988
+dsf-dataset-id = "flowcam_sample_table_annotations"
+allow-geospatial-exploration = true
+allow-annotations = true

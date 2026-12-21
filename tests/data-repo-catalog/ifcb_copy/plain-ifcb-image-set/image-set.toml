@@ -1,0 +1,27 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "plain-ifcb-image-set-copy"
+image-set-handle = "TBD"
+image-set-sensor = "IFCB"
+image-set-sensor-family = "IFCB"
+image-set-region = "region"
+image-set-download-date = 2025-03-12
+image-set-spectral-resolution = "grayscale"
+image-set-uuid = "a7babd8559284991af906286d46ce588"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-depth-meters = 4
+image-latitude = 40.875
+image-longitude = -68.4375
+image-pixel-size-um = 0.37
+
+[data-sharing]
+dsf-response-id = 99992
+dsf-dataset-id = "plain-ifcb-image-set"
+allow-geospatial-exploration = true
+allow-annotations = true

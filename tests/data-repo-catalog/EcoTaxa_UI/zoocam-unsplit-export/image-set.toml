@@ -1,0 +1,25 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "ZooCam Example"
+image-set-uuid = "5629ea7024ee487997442d68058fb811"
+image-set-handle = "https://ecotaxa.example.org/prj/99901"
+image-set-sensor = "ZooCam"
+image-set-sensor-family = "ZooCam"
+image-set-spectral-resolution = "grayscale"
+image-set-num-items = 3
+image-set-copyright = "Max Mustermann"
+
+[[meta.image-set-channel]]
+name = "Grayscale"
+kind = "brightfield"
+inverted = false
+
+[data-sharing]
+dsf-response-id = 99985
+dsf-dataset-id = "zoocam-unsplit-export"
+allow-geospatial-exploration = true
+allow-annotations = true
+
+[image-defaults]
+image-pixel-size-um = 10.3

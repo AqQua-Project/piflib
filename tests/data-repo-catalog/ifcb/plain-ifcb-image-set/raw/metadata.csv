@@ -1,0 +1,2 @@
+dataset,pid,sample_time,ifcb,ml_analyzed,latitude,longitude,depth,cruise,cast,niskin,sample_type,n_images,comment_summary,trigger_selection,skip
+plain-ifcb-image-set,D20231017T223602_IFCB113,2025-07-02 23:00:51+00:00,207,2.1977913773,64.4863,-165.4882,,,,,,8957,,3,1

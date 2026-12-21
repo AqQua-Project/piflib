@@ -1,0 +1,11 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "NullImageSet"
+image-set-uuid = "bb3a969f90295b868ac072180106df93"
+
+[data-sharing]
+dsf-response-id = 99987
+dsf-dataset-id = "NullImageSet"
+allow-geospatial-exploration = true
+allow-annotations = true

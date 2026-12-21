@@ -1,0 +1,32 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "PlanktoScope Example"
+image-set-handle = "https://ecotaxa.example.org/prj/99903"
+image-set-sensor = "PlanktoScope"
+image-set-num-items = 3
+image-set-uuid = "a0db144fd577436ca73ee0d64bea1457"
+image-set-sensor-family = "PlanktoScope"
+image-set-spectral-resolution = "rgb"
+image-set-copyright = "Mia Mustermann"
+
+[[meta.image-set-channel]]
+name = "Red"
+kind = "brightfield"
+inverted = false
+
+[[meta.image-set-channel]]
+name = "Green"
+kind = "brightfield"
+inverted = false
+
+[[meta.image-set-channel]]
+name = "Blue"
+kind = "brightfield"
+inverted = false
+
+[data-sharing]
+dsf-response-id = 99984
+dsf-dataset-id = "planktoscope-split-by-sample"
+allow-geospatial-exploration = true
+allow-annotations = true

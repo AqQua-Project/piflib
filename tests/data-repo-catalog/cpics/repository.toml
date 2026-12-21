@@ -1,0 +1,10 @@
+[meta]
+repository-name = "CPICS"
+repository-type = "cpics"
+repository-uuid = "cb58ec5ceb995e91846121a07f3ec66c"
+
+[image-set-defaults]
+image-set-copyright = "Example Institute"
+
+[image-set-ids]
+ab32d0902a0c4fd8bd7ef1e1b9a0b80a = 1

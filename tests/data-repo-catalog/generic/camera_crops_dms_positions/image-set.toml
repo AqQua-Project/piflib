@@ -1,0 +1,65 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example camera profile crops"
+image-set-handle = "TBD"
+image-set-sensor = "CAM"
+image-set-sensor-family = "CAM"
+image-set-region = "Example Sea"
+image-set-spectral-resolution = "rgb"
+image-set-copyright = "Mia Mustermann; Max Mustermann"
+image-set-uuid = "c1e596a5f78545f69e1c657437160e77"
+
+[[meta.image-set-channel]]
+name = "red"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "green"
+kind = "brightfield"
+
+[[meta.image-set-channel]]
+name = "blue"
+kind = "brightfield"
+
+[image-defaults]
+image-pixel-size-um = 9.75
+image-depth-meters = nan
+
+[generic]
+format = "archive"
+archive-file = "camera_crops.zip"
+
+[generic.workunits]
+recursive = false
+glob = "01*"
+
+[generic.bundle]
+glob = "Crops*"
+recursive = false
+
+[generic.bundle.meta]
+# note single quotes (') -> literal strings, for regex
+metadata-from-filename = '(?<=file.._|Test.._)(?P<year>\d{4})(?P<month>\d{2})(?P<day>\d{2})_(?P<hour>\d{2})(?P<minute>\d{2})(?P<second>\d{2})\.(?P<millisecond>\d{3})'
+timezone = "UTC"
+
+[generic.bundle.meta.fields]
+select = ["image-name", "image-datetime"]
+select-from-bundle-defaults = ["image-latitude", "image-longitude"]
+
+[generic.bundle.images]
+extension = ".tiff"
+
+[generic.preprocessing]
+func = "preprocess_dms_position_table"
+in-files = { zip-file = "camera_crops.zip" }
+args = { metadata-file = "01-EX01/CAM-EX01-20240315.txt", skiprows = 5, skipfooter = 6, bundle-name-mappings = [
+  "CAM16b:CAM16",
+  "CAMTest01:CAM01",
+] }
+
+[data-sharing]
+dsf-response-id = 99802
+dsf-dataset-id = "camera_crops_dms_positions"
+allow-geospatial-exploration = true
+allow-annotations = true

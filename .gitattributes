@@ -1,0 +1,4 @@
+src/piflib/_version.py export-subst
+# Fills in .git_archival.txt in `git archive` output, from which hatch-vcs takes the
+# version where there is no git repository.
+.git_archival.txt  export-subst

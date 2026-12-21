@@ -1,0 +1,59 @@
+aqqua-internal = true
+
+[meta]
+image-set-name = "Example ISIIS nested image zips"
+image-set-uuid = "926cbcec03564d97a5ea018d0edaced4"
+image-set-handle = "TBD"
+image-set-copyright = "TBD"
+image-set-sensor = "ISIIS"
+image-set-sensor-family = "ISIIS"
+image-set-spectral-resolution = "grayscale"
+
+[[meta.image-set-channel]]
+name = "grayscale"
+kind = "brightfield"
+
+[image-defaults]
+image-latitude = nan
+image-longitude = nan
+image-depth-meters = nan
+image-pixel-size-um = nan
+
+[generic]
+format = "filesystem"
+
+[generic.workunits]
+glob = "*.zip"
+recursive = false
+
+[generic.bundle]
+glob = "*/*/*mages.zip"
+bundle-name-depth = 3
+
+[generic.bundle.meta]
+metadata-location = "preprocessed"
+metadata-file = "metadata.csv"
+
+[generic.bundle.meta.fields]
+select = [
+    "image-name",
+    "image-datetime",
+    "image-annotations",
+    "image-latitude",
+    "image-longitude",
+    "image-depth-meters",
+]
+
+[generic.bundle.images]
+extension = ".tif"
+
+[generic.preprocessing]
+func = "preprocess_isiis_nested_image_zips"
+in-files = { glob = "*.zip" }
+args = { max-geo-gap-seconds = 120 }
+
+[data-sharing]
+dsf-response-id = 99816
+dsf-dataset-id = "isiis_nested_image_zips"
+allow-geospatial-exploration = true
+allow-annotations = true

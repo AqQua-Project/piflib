@@ -1,0 +1,182 @@
+[project]
+name = "piflib"
+dynamic = ["version"]
+license = "MIT"
+license-files = ["LICENSE"]
+description = "A library for converting plankton imaging data into the Plankton Imaging Format (PIF) and for accessing PIF datasets, with an executable specification of the format."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "blosc2>=3.3.1",
+  "dask[complete]>=2025.4.1",
+  "imagecodecs>=2025.11.11",
+  "latlon-to-region",
+  "lmdb>=1.6.2",
+  "natsort>=8.4.0",
+  "numpy>=2.2.5",
+  "openpyxl>=3.1.5",
+  "pandas>=2.2.3,<3",
+  "parse>=1.20.2",
+  "pillow>=11.2.1",
+  "pyarrow>=20.0.0",
+  "pyecotaxa>=0.0.5",
+  "pyifcb",
+  "python-slugify>=8.0.4",
+  "pydantic>=2.10",
+  "skyfield>=1.54",
+  "tifffile>=2025.3.30",
+  "tomlkit>=0.13.2",
+]
+optional-dependencies.cyz = [
+  # Only needed to read CytoSense ".cyz" files; see `_extract_cyz` in
+  # `piflib.readers.generic`.
+  "pycyz",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+]
+
+[[project.authors]]
+name = "Martin Schroeder"
+email = "mschroeder@geomar.de"
+
+[[project.authors]]
+name = "Ankita Vaswani"
+email = "ankita.vaswani@hereon.de"
+
+[[project.authors]]
+name = "Peter Hirsch"
+email = "peter.hirsch@mdc-berlin.de"
+
+[[project.authors]]
+name = "Christina Huebers"
+email = "christina.huebers@mdc-berlin.de"
+
+[project.urls]
+Homepage = "https://github.com/AqQua-Project/piflib"
+Documentation = "https://aqqua-project.github.io/piflib/"
+Issues = "https://github.com/AqQua-Project/piflib/issues"
+
+[project.scripts]
+piflib = "piflib.cli:main"
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+# Explicit, so that only the packages pinned to it below come from this index;
+# it also lists old versions of build tools such as `packaging`, which broke
+# the build of this project when the index applied to every package.
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+latlon-to-region = { git = "https://codebase.helmholtz.cloud/aqqua-public/AqQua-LatLon-to-Region.git", branch = "main" }
+pycyz = { git = "https://github.com/abred/pycyz.git", branch = "main" }
+
+[tool.uv.sources.pyifcb]
+git = "https://github.com/joefutrelle/pyifcb"
+rev = "v1.3.3"
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "standard"
+
+[tool.esbonio.sphinx]
+pythonCommand = ["uv", "run", "--group", "docs", "python"]
+
+[tool.hatch.version]
+source = "vcs"
+# PIFlib is developed inside a larger git repository, whose root is a parent directory.
+raw-options = { search_parent_directories = true }
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/piflib/_version.py"
+
+[tool.hatch.build.targets.wheel]
+
+[tool.hatch.build.targets.sdist]
+
+[tool.pytest.ini_options]
+addopts = ["--import-mode=importlib", "--cov=src/piflib"]
+
+[tool.coverage.run]
+# Measure branch coverage
+branch = true
+omit = ["_version.py"]
+
+[tool.coverage.report]
+# Ignore source code that can’t be found, emitting a warning instead of an exception.
+ignore_errors = true
+exclude_also = [
+  # Don't complain about missing debug-only code:
+  "def __repr__",
+  # Don't complain if tests don't hit defensive assertion code:
+  "raise AssertionError",
+  "raise NotImplementedError",
+  # Don't complain about abstract methods, they aren't run:
+  "@(abc\\.)?abstractmethod",
+]
+
+[dependency-groups]
+dev = [
+    # the test data includes a .cyz image set, so the tests need the extra
+    "piflib[cyz]",
+    "mlcroissant>=1.1.0",
+    "pandas-stubs==2.3.3.251219",
+    "pyright[nodejs]>=1.1.403",
+    "pytest>=8.3.5",
+    "pytest-cov>=6.2.1",
+    "ruff>=0.12.3",
+]
+notebook = [
+  # for examples/notebook
+  "torch",
+  "matplotlib",
+  "jupyterlab",
+]
+docs = [
+  "jupytext>=1.17.3",
+  "myst-nb>=1.2.0",
+  "packaging>=25.0",
+  "sphinx>=8.2",
+  "sphinx-autodoc-typehints>=3.2",
+]
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+extend-select = [
+  # pyupgrade: flag outdated Python syntax and suggest modern equivalents
+  "UP",
+  # banned imports, see below
+  "TID251",
+]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"aqqua".msg = "The `aqqua` packages are AqQua-internal tools; the library must not depend on them."
+
+[tool.ruff.lint.isort]
+known-first-party = ["piflib"]
+
+[tool.pylint."MASTER"]
+# Ignore .venv and .mypy_cache directories, and the generated _version.py file:
+ignore = [".venv", "_version.py"]
+
+[tool.pylint."messages control"]
+disable = "all"
+# Enable only the logging-related checks, and make them errors:
+enable = [
+  "logging-not-lazy",
+  "logging-fstring-interpolation",
+  "anomalous-backslash-in-string",
+]
